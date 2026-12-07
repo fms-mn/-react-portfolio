@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react'
 
 export function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('portfolio-theme')
-    return saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-  })
+  const [theme, setTheme] = useState(() =>
+    localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light',
+  )
 
   useEffect(() => {
     const dark = theme === 'dark'
     document.documentElement.classList.toggle('dark', dark)
     document.documentElement.style.colorScheme = theme
     localStorage.setItem('portfolio-theme', theme)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#091426' : '#f8fafc')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0e1012' : '#fafaf8')
   }, [theme])
 
   return { theme, toggleTheme: () => setTheme((value) => (value === 'dark' ? 'light' : 'dark')) }
